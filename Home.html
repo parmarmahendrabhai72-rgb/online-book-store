@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Book Store</title>
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color:  white; 
+        }
+        .carousel-container {
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .carousel-item img {
+            height: 400px; 
+            object-fit: cover;
+            filter: brightness(0.6); 
+        }
+        .carousel-caption {
+            top: 50%;
+            transform: translateY(-50%);
+            bottom: initial;
+            text-align: center; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .carousel-caption h5 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .carousel-caption p {
+            font-weight: 400;
+            font-size: 1.2rem;
+        }
+        .btn-custom {
+            background-color: #1a237e; 
+            color: white;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background-color: #0d47a1;
+            color: white;
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+        }
+        .card-book {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card-book:hover {
+            transform: translateY(-5px);
+        }
+        .dropdown-menu-dark {
+            background-color: #0d47a1;
+            border: none;
+        }
+        .dropdown-menu-dark .dropdown-header {
+            color: #d0e1e1;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <script src="./js/bootstrap.js"></script>
+    <div class="container mt-4 mb-5">
+        
+        <div id="header-section" class="row text-center justify-content-center p-4 rounded-3 shadow" style="background-color: #0d47a1;">
+            <h1 class="display-4 fw-bold text-white">Online Book Store</h1>
+        </div>
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary rounded-3 mt-2 mb-2 p-4 shadow-sm row">
+            <div class="container-fluid">
+                <a class="navbar-brand fs-4 fw-bold text-white" href="#">
+                    <span  style="color: #ffff66;">RK</span>BookStore
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">About US</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="contect_us.html">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" href="categories.html">Categories</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Filters
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark p-3" aria-labelledby="navbarDropdown" style="width: 250px;">
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Genre</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="fiction" id="genreFiction">
+                                        <label class="form-check-label text-white" for="genreFiction">Fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="nonfiction" id="genreNonfiction">
+                                        <label class="form-check-label text-white" for="genreNonfiction">Non-fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="sci" id="genreSci">
+                                        <label class="form-check-label text-white" for="genreSci">Sci-Fi</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Ratings</h6>
+                                    <select class="form-select form-select-sm" aria-label="Minimum rating">
+                                        <option selected>Minimum rating</option>
+                                        <option value="4">4 stars & up</option>
+                                        <option value="3">3 stars & up</option>
+                                        <option value="2">2 stars & up</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Price</h6>
+                                    <label for="priceRange" class="form-label text-white">Max Price: <span id="priceLabel">₹500</span></label>
+                                    <input type="range" class="form-range" min="50" max="2000" step="10" id="priceRange" value="500">
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-sm btn-light" id="applyFilters">Apply Filters</button>
+                                    <button class="btn btn-sm btn-link text-white" id="clearFilters">Clear</button>
+                                </div>
+                            </ul>
+                        </li>
+                        
+                    </ul>
+                    <form class="d-flex" id="search-form" role="search">
+                        <input class="form-control me-1 rounded-pill" type="search" id="search-input" placeholder="Search..." aria-label="Search">
+                        <button class="btn rounded-pill" style="background-color: #d0e1e1; color: #0d47a1;" type="submit">Search</button>
+                    </form>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" ><a href="cart.html" style="text-decoration: none;">View Cart</a></button>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" >
+                        <a href="login.html" style="text-decoration: none; color: #0d47a1;">Login</a>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="carousel-section" class="carousel-container">
+            <div id="bookCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://placehold.co/1200x400/1e293b/ffffff?text=The+Lighthouse" class="d-block w-100" alt="The Lighthouse Book Cover">
+                        <div class="carousel-caption">
+                            <h5 class="fw-bold">Featured Bestseller: "The Lighthouse"</h5>
+                            <p>Dive into a captivating mystery and a thrilling adventure.</p>
+                            <a href="#" class="btn btn-custom mt-3">Read Now</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/94a3b8/ffffff?text=Spring+Reading+Sale" class="d-block w-100" alt="Spring Reading Sale Promotion">
+                        <div class="carousel-caption">
+                            <h5 class="fw-bold">Spring Reading Sale</h5>
+                            <p>Up to 40% off on all fiction and non-fiction titles this week only.</p>
+                            <a href="#" class="btn btn-custom mt-3">Shop Sale</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="https://placehold.co/1200x400/475569/ffffff?text=The+Starlit+Path" class="d-block w-100" alt="The Starlit Path Book Cover">
+                        <div class="carousel-caption">
+                            <h5 class="fw-bold">New Arrival: "The Starlit Path"</h5>
+                            <p>A mesmerizing journey through a fantasy world filled with magic.</p>
+                            <a href="#" class="btn btn-custom mt-3">Discover More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="new-arrivals-section" class="row text-center justify-content-center">
+            <h4 class="h4 fw-bold text-white p-3 rounded-3 shadow" style="background-color: #0d47a1;">New Arrivals</h4>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 justify-content-center rounded-3 p-3 shadow" style="background-color: #b1dbfa;">
+                <div class="col">
+                    <img src="./image/the_midnight_library.png" alt="The Midnight Library" class="img-fluid rounded-3 shadow">
+                    <div class="h5 fw-bold mt-3">The Midnight Library</div>
+                    <div class="text-dark p-3">A novel about life, regrets, and second chances.</div>
+                </div>
+                <div class="col">
+                    <img src="./image/atomic_habits.png" alt="Atomic Habits" class="img-fluid rounded-3 shadow">
+                    <div class="h5 fw-bold mt-3">Atomic Habits</div>
+                    <div class="text-dark p-3">A powerful guide on building good habits and breaking bad ones.</div>
+                </div>
+                <div class="col">
+                    <img src="./image/the_silent_patient.png" alt="The Silent Patients" class="img-fluid rounded-3 shadow">
+                    <div class="h5 fw-bold mt-3">The Silent Patient</div>
+                    <div class="text-dark p-3">A psychological thriller with a shocking twist.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="best-sellers-section" class="row text-center justify-content-center mt-5">
+            <h4 class="h4 fw-bold text-white p-3 rounded-3 shadow" style="background-color: #0d47a1;">Best Sellers</h4>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 justify-content-center rounded-3 p-3 shadow" style="background-color: #b1dbfa;">
+                <div class="col">
+                    <div class="h5 fw-bold">Harry Potter Series</div>
+                    <div class="text-dark p-3">An epic fantasy series loved across generations.</div>
+                </div>
+                <div class="col">
+                    <div class="h5 fw-bold">Rich Dad Poor Dad</div>
+                    <div class="text-dark p-3">Personal finance lessons told through two father's stories.</div>
+                </div>
+                <div class="col">
+                    <div class="h5 fw-bold">The Alchemist</div>
+                    <div class="text-dark p-3">A tale of a young shepherd's quest for treasure.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="search-results-section" class="row text-center justify-content-center pt-5 mt-3" style="display: none;">
+            <h4 class="h4 fw-bold text-white p-3 rounded-3 shadow" style="background-color: #0d47a1;">Search Results</h4>
+            <div id="search-results-container" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 justify-content-center rounded-3 p-3 shadow" style="background-color: #e3f2fd;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchForm = document.getElementById('search-form');
+            const searchInput = document.getElementById('search-input');
+            const searchResultsSection = document.getElementById('search-results-section');
+            const searchResultsContainer = document.getElementById('search-results-container');
+            const homeSections = [
+                document.getElementById('header-section'),
+                // document.getElementById('categories-section') was removed as it doesn't exist in HTML
+                document.getElementById('carousel-section'),
+                document.getElementById('new-arrivals-section'),
+                document.getElementById('best-sellers-section')
+            ];
+
+            const books = [
+                {
+                    title: "The Midnight Library",
+                    description: "A novel about life, regrets, and second chances.",
+                    author: "Matt Haig",
+                    image: "./image/the_midnight_library.png"
+                },
+                {
+                    title: "Atomic Habits",
+                    description: "A powerful guide on building good habits and breaking bad ones.",
+                    author: "James Clear",
+                    image: "./image/atomic_habits.png" 
+                },
+                {
+                    title: "The Silent Patient",
+                    description: "A psychological thriller with a shocking twist.",
+                    author: "Alex Michaelides",
+                    image: "./image/the_silent_patient.png"
+                },
+                {
+                    title: "Harry Potter and the Sorcerer's Stone",
+                    description: "A young wizard discovers a magical world.",
+                    author: "J.K. Rowling",
+                    image: "https://placehold.co/200x300/e3f2fd/1a237e?text=Harry+Potter"
+                },
+                {
+                    title: "Rich Dad Poor Dad",
+                    description: "Personal finance lessons told through two father's stories.",
+                    author: "Robert Kiyosaki",
+                    image: "https://placehold.co/200x300/e3f2fd/1a237e?text=Rich+Dad"
+                },
+                {
+                    title: "The Alchemist",
+                    description: "A tale of a young shepherd's quest for treasure.",
+                    author: "Paulo Coelho",
+                    image: "https://placehold.co/200x300/e3f2fd/1a237e?text=The+Alchemist"
+                }
+            ];
+
+            // Event listener for the search form submission
+            searchForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent the default form submission
+                const query = searchInput.value.toLowerCase().trim();
+                
+                if (query.length > 0) {
+                    showSearchResults(query);
+                } else {
+                    // Show all content if the search box is empty
+                    showAllContent();
+                }
+            });
+
+            // Function to show the search results section and hide the main content
+            function showSearchResults(query) {
+                // Hide all main content sections
+                homeSections.forEach(section => section.style.display = 'none');
+
+                // Clear previous results
+                searchResultsContainer.innerHTML = '';
+
+                // Find matching books
+                const matchingBooks = books.filter(book => book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query) || book.description.toLowerCase().includes(query));
+
+                if (matchingBooks.length > 0) {
+                    // Populate results
+                    matchingBooks.forEach(book => {
+                        const bookCard = `
+                            <div class="col">
+                                <div class="card card-book h-100 rounded-3 shadow">
+                                    <img src="${book.image}" class="card-img-top img-fluid rounded-top" alt="${book.title} cover">
+                                    <div class="card-body" style="text-align: left !important;">
+                                        <h5 class="card-title fw-bold">${book.title}</h5>
+                                        <p class="card-text text-muted">by ${book.author}</p>
+                                        <p class="card-text">${book.description}</p>
+                                    </div>
+                                    <div class="card-footer bg-white border-0 text-center">
+                                        <a href="#" class="btn btn-custom rounded-pill">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        searchResultsContainer.innerHTML += bookCard;
+                    });
+                } else {
+                    // Display no results message
+                    searchResultsContainer.innerHTML = `
+                        <div class="col-12 p-5 text-center">
+                            <h5 class="text-muted">No books found matching "<strong>${searchInput.value}</strong>". Please try a different search term.</h5>
+                        </div>
+                    `;
+                }
+                
+                // Show the search results section
+                searchResultsSection.style.display = 'block';
+            }
+
+            // Function to show all original content sections and hide search results
+            window.showAllContent = function() {
+                homeSections.forEach(section => section.style.display = 'block');
+                searchResultsSection.style.display = 'none';
+            };
+
+            // Initial call to ensure all home sections are visible on load
+            window.showAllContent();
+
+
+            // Function to sync price range label
+            var priceRange = document.getElementById('priceRange');
+            var priceLabel = document.getElementById('priceLabel');
+            if (priceRange && priceLabel) {
+                priceRange.addEventListener('input', function () {
+                    priceLabel.textContent = '₹' + priceRange.value;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

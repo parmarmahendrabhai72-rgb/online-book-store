@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <title>RKBookStore</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .popover-custom {
+            max-width: 300px;
+        }
+        .dropdown-menu-dark {
+            background-color: #0d47a1;
+            border: none;
+        }
+        .dropdown-menu-dark .dropdown-header {
+            color: #d0e1e1;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .book-cover {
+            width: 350px; 
+            height: 525px;
+        }
+        
+        /* New CSS for Scroll Progress Bar */
+        #scroll-progress-bar {
+            position: fixed; /* Keep it in place */
+            bottom: 0; /* Position at the bottom of the viewport */
+            left: 0;
+            width: 0%; /* Start at 0% width */
+            height: 6px; /* Define the height of the bar */
+            background-color: #22ff56; /* The requested color */
+            z-index: 1050; /* Ensure it stays on top of most elements */
+            transition: width 0.1s; /* Smooth transition for the width change */
+        }
+
+        /* Added style to make icons clearly clickable */
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="body p-2 p-md-4 p-lg-6">
+    <div class="container p-4 bg-light rounded-4 shadow-lg">
+        
+        <div class="row text-center justify-content-center p-4 rounded-3 shadow" style="background-color: #0d47a1;">
+            <div class="h3 text-center fw-bold text-white">Fiction Book Collection</div>
+        </div>
+        
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary rounded-3 mt-2 mb-2 p-4 shadow-sm row">
+            <div class="container-fluid">
+                <a class="navbar-brand fs-4 fw-bold text-white" href="#">
+                    <span 	style="color: #ffff66;">RK</span>BookStore
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">About US</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="contect_us.html">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" href="categories.html">Categories</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Filters
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark p-3" aria-labelledby="navbarDropdown" style="width: 250px;">
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Genre</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="fiction" id="genreFiction">
+                                        <label class="form-check-label text-white" for="genreFiction">Fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="nonfiction" id="genreNonfiction">
+                                        <label class="form-check-label text-white" for="genreNonfiction">Non-fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="sci" id="genreSci">
+                                        <label class="form-check-label text-white" for="genreSci">Sci-Fi</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Ratings</h6>
+                                    <select class="form-select form-select-sm" aria-label="Minimum rating">
+                                        <option selected>Minimum rating</option>
+                                        <option value="4">4 stars & up</option>
+                                        <option value="3">3 stars & up</option>
+                                        <option value="2">2 stars & up</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Price</h6>
+                                    <label for="priceRange" class="form-label text-white">Max Price: <span id="priceLabel">₹500</span></label>
+                                    <input type="range" class="form-range" min="50" max="2000" step="10" id="priceRange" value="500">
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-sm btn-light" id="applyFilters">Apply Filters</button>
+                                    <button class="btn btn-sm btn-link text-white" id="clearFilters">Clear</button>
+                                </div>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex" id="search-form" role="search">
+                        <input class="form-control me-1 rounded-pill" type="search" id="search-input" placeholder="Search..." aria-label="Search">
+                        <button class="btn rounded-pill" style="background-color: #d0e1e1; color: #0d47a1;" type="submit">Search</button>
+                    </form>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" ><a href="cart.html" style="text-decoration: none;">View Cart</a></button>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" >
+                        <a href="login.html" style="text-decoration: none; color: #0d47a1;">Login</a>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="message-box" class="position-fixed top-0 end-0 m-4 z-index-1000" style="transition: opacity 0.3s ease-in-out; opacity: 0;">
+            <div class="alert alert-success d-flex align-items-center rounded-3 shadow-lg" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <p id="message-text" class="mb-0 fw-semibold"></p>
+            </div>
+        </div>
+
+        <div class="row mt-3 border p-3 rounded" style="background-color: #3cc1ee;">
+            <div class="col-4 text-center">
+                <img src="./images/king_of_wrath.png" alt="King of Wrath by Ana Huang" class="img-fluid rounded shadow book-cover">
+            </div>
+            <div class="col-8 d-flex flex-column">
+                <div class="mb-auto">
+                    <div class="fw-bold fs-5 d-inline" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="King of Wrath Summary" data-bs-content="A compelling arranged marriage romance with a billionaire CEO.">King of Wrath</div>
+                    <i class="fas fa-info-circle ms-2 text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="More book information."></i>
+                    <div>Ana Huang</div>
+                    <div class="text-success fw-bold">₹599</div>
+                    <p class="mt-2">A billionaire CEO and a socialite are forced into an arranged marriage to merge their empires. He's cold and ruthless, she's sweet and innocent. Can they navigate the hidden secrets and betrayal threatening their fragile truce and discover a love they never expected?</p>
+                </div>
+                <div class="mt-3 d-flex align-items-center gap-2">
+                    <button class="btn btn-success" onclick="buyNow('King of Wrath')">Buy Now</button>
+                    <button class="btn btn-primary" onclick="addToCart('King of Wrath')">Add to cart</button>
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#bookModal" data-book-title="King of Wrath">View Details</button>
+                    <i class="bi bi-heart-fill fs-4 text-danger cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to Wishlist" onclick="addToWishlist('King of Wrath')"></i>
+                    <i class="bi bi-share-fill fs-4 text-secondary cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Share this book" onclick="shareBook('King of Wrath')"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 border p-3 rounded" style="background-color: #3cc1ee;">
+            <div class="col-4 text-center">
+                <img src="./images/black_ties_&_white_lies.png" alt="Black Ties & White Lies by Kat Singleton" class="img-fluid rounded shadow book-cover">
+            </div>
+            <div class="col-8 d-flex flex-column">
+                <div class="mb-auto">
+                    <div class="fw-bold fs-5 d-inline" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Black Ties & White Lies Summary" data-bs-content="A witty, fast-paced forbidden office romance.">Black Ties & White Lies</div>
+                    <i class="fas fa-info-circle ms-2 text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="More book information."></i>
+                    <div>Kat Singleton</div>
+                    <div class="text-success fw-bold">₹1599</div>
+                    <p class="mt-2">A witty, fast-paced romance between a workaholic, introverted event planner and a charming, extroverted CEO. It's a tale of forbidden office romance, tangled lies, and finding love in the most unexpected places.</p>
+                </div>
+                <div class="mt-3 d-flex align-items-center gap-2">
+                    <button class="btn btn-success" onclick="buyNow('Black Ties & White Lies')">Buy Now</button>
+                    <button class="btn btn-primary" onclick="addToCart('Black Ties & White Lies')">Add to cart</button>
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#bookModal" data-book-title="Black Ties & White Lies">View Details</button>
+                    <i class="bi bi-heart-fill fs-4 text-danger cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to Wishlist" onclick="addToWishlist('Black Ties & White Lies')"></i>
+                    <i class="bi bi-share-fill fs-4 text-secondary cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Share this book" onclick="shareBook('Black Ties & White Lies')"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 border p-3 rounded" style="background-color: #3cc1ee;">
+            <div class="col-4 text-center">
+                <img src="./images/twisted_love.png" alt="Twisted Love by Ana Huang" class="img-fluid rounded shadow book-cover">
+            </div>
+            <div class="col-8 d-flex flex-column">
+                <div class="mb-auto">
+                    <div class="fw-bold fs-5 d-inline" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Twisted Love Summary" data-bs-content="A compelling, twisted romance about a man with a dark past and a sunny woman.">Twisted Love</div>
+                    <i class="fas fa-info-circle ms-2 text-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="More book information."></i>
+                    <div>Ana Huang</div>
+                    <div class="text-success fw-bold">₹599</div>
+                    <p class="mt-2">Alex Volkov, a man with a dark past, is forced to look after his best friend's sister, Ava Chen. Ava's sunny personality clashes with Alex's cold demeanor, but their forced proximity ignites a passionate, twisted romance that challenges their every belief.</p>
+                </div>
+                <div class="mt-3 d-flex align-items-center gap-2">
+                    <button class="btn btn-success" onclick="buyNow('Twisted Love')">Buy Now</button>
+                    <button class="btn btn-primary" onclick="addToCart('Twisted Love')">Add to cart</button>
+                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#bookModal" data-book-title="Twisted Love">View Details</button>
+                    <i class="bi bi-heart-fill fs-4 text-danger cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to Wishlist" onclick="addToWishlist('Twisted Love')"></i>
+                    <i class="bi bi-share-fill fs-4 text-secondary cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Share this book" onclick="shareBook('Twisted Love')"></i>
+                </div>
+            </div>
+        </div>
+        
+        <ul class="pagination justify-content-center mt-4">
+            <li class="page-item"><a class="page-link" href="fiction_books.html">Previous</a></li>
+            <li class="page-item"><a class="page-link" href="fiction_books.html">1</a></li>
+            <li class="page-item active"><a class="page-link" href="fiction_books1.html">2</a></li>
+            <li class="page-item disabled"><a class="page-link" href="fiction_books1.html">Next</a></li>
+        </ul>
+    </div>
+
+    <div id="scroll-progress-bar"></div>
+
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow-lg">
+                <div class="modal-header bg-primary text-white rounded-top-4">
+                    <h5 class="modal-title" id="bookModalLabel"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" id="bookTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info-pane" type="button" role="tab" aria-controls="info-pane" aria-selected="true">Book Info</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-pane" type="button" role="tab" aria-controls="reviews-pane" aria-selected="false">Reviews</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="author-tab" data-bs-toggle="tab" data-bs-target="#author-pane" type="button" role="tab" aria-controls="author-pane" aria-selected="false">Author Bio</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content pt-3" id="bookTabsContent">
+                        <div class="tab-pane fade show active" id="info-pane" role="tabpanel" aria-labelledby="info-tab" tabindex="0">
+                            <p id="book-info-content" class="text-secondary"></p>
+                        </div>
+                        <div class="tab-pane fade" id="reviews-pane" role="tabpanel" aria-labelledby="reviews-tab" tabindex="0">
+                            <p class="text-secondary">No reviews yet. Be the first to review!</p>
+                        </div>
+                        <div class="tab-pane fade" id="author-pane" role="tabpanel" aria-labelledby="author-tab" tabindex="0">
+                            <p id="author-bio-content" class="text-secondary"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./js/bootstrap.js"></script>
+    <script>
+        // Custom messaging function to replace alert()
+        function showMessage(message, duration = 3000) {
+            const msgBox = document.getElementById('message-box');
+            const msgText = document.getElementById('message-text');
+            // Change alert to a success style for wishlist/share messages if needed
+            msgBox.querySelector('.alert').classList.remove('alert-danger', 'alert-warning');
+            msgBox.querySelector('.alert').classList.add('alert-success');
+            
+            msgText.textContent = message;
+            msgBox.style.opacity = '1';
+            setTimeout(() => {
+                msgBox.style.opacity = '0';
+            }, duration);
+        }
+
+        function addToCart(bookTitle) {
+            showMessage(`Added "${bookTitle}" to your cart!`);
+        }
+
+        // NEW: Function to handle adding to Wishlist
+        function addToWishlist(bookTitle) {
+            showMessage(`"${bookTitle}" added to your Wishlist!`);
+        }
+
+        function buyNow(bookTitle, price) {
+            sessionStorage.setItem('buyNow', JSON.stringify({ title: bookTitle, price: price, quantity: 1 }));
+            window.location.href = 'buy_now.html'; 
+        }
+        
+        // Function to handle sharing a book
+        function shareBook(bookTitle) {
+            const shareData = {
+                title: bookTitle,
+                text: `Check out this book: "${bookTitle}" from RKBookStore!`,
+                url: window.location.href // Using the current page URL as a placeholder
+            };
+
+            // Check if the Web Share API is supported
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => showMessage('Book shared successfully!'))
+                    .catch((error) => console.error('Error sharing:', error));
+            } else {
+                // Fallback: Copy to clipboard
+                const dummyElement = document.createElement('textarea');
+                dummyElement.value = `${shareData.text} ${shareData.url}`;
+                document.body.appendChild(dummyElement);
+                dummyElement.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummyElement);
+                showMessage('Share link copied to clipboard!');
+            }
+        }
+
+        const bookDetails = {
+            'King of Wrath': {
+                info: 'A billionaire CEO and a socialite are forced into an arranged marriage to merge their empires. He\'s cold and ruthless, she\'s sweet and innocent. Can they navigate the hidden secrets and betrayal threatening their fragile truce and discover a love they never expected?',
+                authorBio: 'Ana Huang is a #1 New York Times, Wall Street Journal, and USA Today bestselling author. She writes new adult and contemporary romance with a focus on powerful men and strong heroines.',
+            },
+            'Black Ties & White Lies': {
+                info: 'A witty, fast-paced romance between a workaholic, introverted event planner and a charming, extroverted CEO. It\'s a tale of forbidden office romance, tangled lies, and finding love in the most unexpected places.',
+                authorBio: 'Kat Singleton is a USA Today bestselling author of contemporary romance. She is known for her steamy and emotional books with witty banter and strong characters.',
+            },
+            'Twisted Love': {
+                info: 'Alex Volkov, a man with a dark past, is forced to look after his best friend\'s sister, Ava Chen. Ava\'s sunny personality clashes with Alex\'s cold demeanor, but their forced proximity ignites a passionate, twisted romance that challenges their every belief.',
+                authorBio: 'Ana Huang is a #1 New York Times, Wall Street Journal, and USA Today bestselling author. She writes new adult and contemporary romance with a focus on powerful men and strong heroines.',
+            },
+        };
+
+        const bookModal = document.getElementById('bookModal');
+        bookModal.addEventListener('show.bs.modal', event => {
+            const button = event.relatedTarget;
+            const bookTitle = button.getAttribute('data-book-title');
+            
+            const modalTitle = bookModal.querySelector('.modal-title');
+            const bookInfoContent = bookModal.querySelector('#book-info-content');
+            const authorBioContent = bookModal.querySelector('#author-bio-content');
+
+            const details = bookDetails[bookTitle];
+            if (details) {
+                modalTitle.textContent = bookTitle;
+                bookInfoContent.textContent = details.info;
+                authorBioContent.textContent = details.authorBio;
+            }
+        });
+
+        // Initialize tooltips and popovers
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+        
+        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+          return new bootstrap.Popover(popoverTriggerEl)
+        })
+        
+        // Function to update the scroll progress bar width
+        function updateScrollProgress() {
+            const docHeight = document.documentElement.scrollHeight;
+            const viewHeight = document.documentElement.clientHeight;
+            const scrollTop = document.documentElement.scrollTop;
+            
+            // The scrollable distance is the total height minus the viewport height
+            const scrollableDistance = docHeight - viewHeight;
+            
+            // Calculate the percentage of the page scrolled
+            const progress = (scrollTop / scrollableDistance) * 100;
+            
+            const progressBar = document.getElementById('scroll-progress-bar');
+            
+            if (progressBar) {
+                // Set the width of the progress bar
+                progressBar.style.width = scrollableDistance > 0 ? `${progress.toFixed(2)}%` : '100%';
+            }
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Function to sync price range label
+            var priceRange = document.getElementById('priceRange');
+            var priceLabel = document.getElementById('priceLabel');
+            if (priceRange && priceLabel) {
+                priceRange.addEventListener('input', function () {
+                    priceLabel.textContent = '₹' + priceRange.value;
+                });
+            }
+            // Initial call for scroll progress
+            updateScrollProgress();
+        });
+    </script>
+</body>
+</html>

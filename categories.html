@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Categories</title>
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white; 
+        }
+        
+        .btn-custom {
+            background-color: #1a237e; 
+            color: white;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background-color: #0d47a1;
+            color: white;
+        }
+        
+        .card-book {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card-book:hover {
+            transform: translateY(-5px);
+        }
+        .category-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+        .card-img-top.category-img {
+            max-height: 200px;
+            object-fit: contain;
+        }
+        /* Custom dropdown menu styling */
+        .dropdown-menu-dark {
+            background-color: #0d47a1;
+            border: none;
+        }
+        .dropdown-menu-dark .dropdown-header {
+            color: #d0e1e1;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4 mb-5">
+        
+        <div id="header-section" class="row text-center justify-content-center p-4 rounded-3 shadow" style="background-color: #0d47a1;">
+            <h1 class="display-4 fw-bold text-white">Online Book Store</h1>
+        </div>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary rounded-3 mt-2 mb-2 p-4 shadow-sm row">
+            <div class="container-fluid">
+                <!-- Logo -->
+                <a class="navbar-brand fs-4 fw-bold text-white" href="#">
+                    <span  style="color: #ffff66;">RK</span>BookStore
+                </a>
+                <!-- Mobile menu button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- Navigation Links and Search Bar -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="home.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">About US</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="contect_us.html">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white active" href="categories.html">Categories</a>
+                        </li>
+                        <!-- Filters as a dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Filters
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark p-3" aria-labelledby="navbarDropdown" style="width: 250px;">
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Genre</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="fiction" id="genreFiction">
+                                        <label class="form-check-label text-white" for="genreFiction">Fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="nonfiction" id="genreNonfiction">
+                                        <label class="form-check-label text-white" for="genreNonfiction">Non-fiction</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="sci" id="genreSci">
+                                        <label class="form-check-label text-white" for="genreSci">Sci-Fi</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Ratings</h6>
+                                    <select class="form-select form-select-sm" aria-label="Minimum rating">
+                                        <option selected>Minimum rating</option>
+                                        <option value="4">4 stars & up</option>
+                                        <option value="3">3 stars & up</option>
+                                        <option value="2">2 stars & up</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <h6 class="dropdown-header">Price</h6>
+                                    <label for="priceRange" class="form-label text-white">Max Price: <span id="priceLabel">₹500</span></label>
+                                    <input type="range" class="form-range" min="50" max="2000" step="10" id="priceRange" value="500">
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-sm btn-light" id="applyFilters">Apply Filters</button>
+                                    <button class="btn btn-sm btn-link text-white" id="clearFilters">Clear</button>
+                                </div>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex" id="search-form" role="search">
+                        <input class="form-control me-1 rounded-pill" type="search" id="search-input" placeholder="Search..." aria-label="Search">
+                        <button class="btn rounded-pill" style="background-color: #d0e1e1; color: #0d47a1;" type="submit">Search</button>
+                    </form>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" ><a href="cart.html" style="text-decoration: none;">View Cart</a></button>
+                    <button class="btn btn-outline-warning-custom rounded-pill ms-2 bg-light" >
+                        <a href="login.html" style="text-decoration: none; color: #0d47a1;">Login</a>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container my-5">
+            <div class="row">
+                <div class="col-12 ps-lg-5">
+                    <h1 class="text-center mb-5">Explore Our Book Categories</h1>
+
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                        <div class="col">
+                            <a href="fiction.html" class="text-decoration-none">
+                                <div class="card h-100 category-card shadow-sm text-center">
+                                    <div class="card-body">
+                                        <h2 class="card-title text-primary">Fiction 📖</h2>
+                                        <div class="h6 mt-4">The World of Imagination</div>
+                                        <p class="card-text text-muted">Imaginary stories, diverse worlds, and compelling characters for escape and new insights. It transports readers to imaginary stories and diverse settings.</p>
+                                        <p class="card-text text-muted">Novels, thrillers, fantasy, and more.</p>
+                                        <span class="btn btn-outline-primary mt-5">View Fiction</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="science.html" class="text-decoration-none">
+                                <div class="card h-100 category-card shadow-sm text-center">
+                                    <div class="card-body">
+                                        <h2 class="card-title text-success">Science 🔬</h2>
+                                        <div class="h6 mt-4">Unveiling Our World</div>
+                                        <p class="card-text text-muted">Explores the natural world via observation. Explains phenomena, reveals discoveries, and advances knowledge.</p>
+                                        <p class="card-text text-muted">Physics, biology, astronomy, and technology.</p>
+                                        <span class="btn btn-outline-success mt-5">View Science</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="history.html" class="text-decoration-none">
+                                <div class="card h-100 category-card shadow-sm text-center">
+                                    <div class="card-body">
+                                        <h2 class="card-title text-warning">History 📜</h2>
+                                        <div class="h6 mt-4">Echoes of the Past</div>
+                                        <p class="card-text text-muted">Past events, people, and civilizations. Unveils origins, developments, and impacts to understand today.</p>
+                                        <p class="card-text text-muted">World history, biographies, and ancient civilizations.</p>
+                                        <span class="btn btn-outline-warning mt-5">View History</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="children.html" class="text-decoration-none">
+                                <div class="card h-100 category-card shadow-sm text-center">
+                                    <div class="card-body">
+                                        <h2 class="card-title text-info">Children 🧸</h2>
+                                        <div class="h6 mt-4">Young Readers' Corner</div>
+                                        <p class="card-text text-muted">Engaging stories and bright pictures for young readers. Fosters imagination, learning, and early literacy.</p>
+                                        <p class="card-text text-muted">Picture books, young adult, and learning materials.</p>
+                                        <span class="btn btn-outline-info mt-5">View Children</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="./js/bootstrap.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Function to sync price range label
+            var priceRange = document.getElementById('priceRange');
+            var priceLabel = document.getElementById('priceLabel');
+            if (priceRange && priceLabel) {
+                priceRange.addEventListener('input', function () {
+                    priceLabel.textContent = '₹' + priceRange.value;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

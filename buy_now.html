@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Checkout</title>
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Bootstrap's light gray */
+        }
+        /* Custom styles to match the original rounded corners */
+        .card, .form-control, .btn {
+            border-radius: 40px;
+        }
+        
+        .container-main {
+            padding: 20px;
+        }
+
+        .icon-container {
+            padding: 7px 0;
+            font-size: 24px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-main py-5">
+    <div class="row g-5">
+        <div class="col-md-7 col-lg-8 mx-auto">
+            <div class="card p-4 shadow">
+                <h1 class="text-center text-primary mb-4">Place your Order</h1>
+                <form class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <h3 class="mb-3">Billing Address</h3>
+                            <label for="fullName" class="form-label"><i class="fa fa-user"></i> Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                            <div class="invalid-feedback">
+                                Valid full name is required.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="contactNo" class="form-label"><i class="fa fa-phone"></i> Contact No.</label>
+                            <input type="text" class="form-control" id="contactNo" placeholder="Contact No." required>
+                            <div class="invalid-feedback">
+                                Valid contact number is required.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="email" class="form-label"><i class="fa fa-envelope"></i> Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Email" required>
+                            <div class="invalid-feedback">
+                                Please enter a valid email address.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="address" class="form-label"><i class="fa fa-address-card-o"></i> Address</label>
+                            <input type="text" class="form-control" id="address" placeholder="Address" required>
+                            <div class="invalid-feedback">
+                                Please enter your shipping address.
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="city" class="form-label"><i class="fa fa-institution"></i> City</label>
+                            <input type="text" class="form-control" id="city" placeholder="City" required>
+                            <div class="invalid-feedback">
+                                Please enter your city.
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-6">
+                            <label for="state" class="form-label">State</label>
+                            <input type="text" class="form-control" id="state" placeholder="State" required>
+                            <div class="invalid-feedback">
+                                Please provide a valid state.
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="zip" class="form-label">Zip</label>
+                            <input type="text" class="form-control" id="zip" placeholder="Zip" required>
+                            <div class="invalid-feedback">
+                                Zip code required.
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4 mb-3">Payment</h3>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentOption" id="cashOnDelivery" checked>
+                        <label class="form-check-label" for="cashOnDelivery">
+                          Cash on Delivery
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="paymentOption" id="creditCard">
+                        <label class="form-check-label" for="creditCard">
+                          Credit Card
+                        </label>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="same-address" checked>
+                        <label class="form-check-label" for="same-address">Shipping address same as billing</label>
+                    </div>
+
+                    <button class="w-100 btn btn-primary btn-lg mt-4" id="checkoutBtn" type="submit">
+                        <span id="buttonText">Continue to checkout</span>
+                        
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="./js/bootstrap.js"></script>
+<script>
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    });
+</script>
+</body>
+</html>
